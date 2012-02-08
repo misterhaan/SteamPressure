@@ -1,0 +1,222 @@
+addStartupFunction(enableUserMenu);
+addStartupFunction(enableClosePop);
+addStartupFunction(enableGameFilters);
+
+/**
+ * Adds a function as a window onload function, supporting multiple functions.
+ * 
+ * @param func Function to run once the page finishes loading
+ */
+function addStartupFunction(func) {
+  if(window.addEventListener) // W3C
+    window.addEventListener("load", func, false);
+  else if(window.attachEvent) // MS
+    window.attachEvent("onload", func);
+}
+
+/**
+ * Enables showing the user menu by clicking on the username.
+ */
+function enableUserMenu() {
+  var userlink = document.getElementById("whodat");
+  if(userlink) {
+    userlink.onclick = toggleUserMenu;
+    userlink.className = "expand";
+  }
+}
+
+/**
+ * Toggles whether the user menu displays.
+ * 
+ * @return False if the user menu was successfully toggled.
+ */
+function toggleUserMenu() {
+  var usermenu = document.getElementById("usermenu");
+  if(usermenu) {
+    if(usermenu.style.display == "block") {
+      usermenu.style.display = "";
+      document.closePop = false;
+      usermenu.trigger.className = "expand";
+    } else {
+      usermenu.style.display = "block";
+      this.className = "collapse";
+      usermenu.trigger = this;
+      document.closePop = toggleUserMenu;
+    }
+    usermenu.trigger.blur();
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Enables clicking anywhere on the window to close whatever popup is open.
+ */
+function enableClosePop() {
+  document.onclick = closePop;
+  document.closePop = false;
+}
+
+/**
+ * Close any open popup, unless we just opened it.
+ * 
+ * @param e W3C event object, or nothing to use IE event object from
+ *            window.event
+ */
+function closePop(e) {
+  var target = false;
+  if(e)
+    target = e.target;
+  else if(window.event)
+    target = window.event.srcElement;
+  while(target) {
+    if(target.className == "collapse" || target.className == "collapsed")
+      return;
+    target = target.parentNode;
+  }
+  if(document.closePop)
+    document.closePop();
+}
+
+/**
+ * Enables changing the game filters on pages that have game filters.
+ */
+function enableGameFilters() {
+  var filters = document.getElementById("gamefilters");
+  if(filters) {
+    var onlis = new Array();
+    var offlis = new Array();
+    window.gamespec = +filters.attributes["rel"].nodeValue;
+    var lis = filters.getElementsByTagName("li");
+    for( var i = 0; i < lis.length; i++)
+      switch(lis[i].id) {
+        case "coopon":
+          lis[i].style.display = window.gamespec & 1 ? "inline" : "none";
+          onlis[0] = lis[i];
+          break;
+        case "coopoff":
+          lis[i].style.display = window.gamespec & 1 ? "none" : "inline";
+          offlis[0] = lis[i];
+          break;
+        case "multion":
+          lis[i].style.display = window.gamespec & 2 ? "inline" : "none";
+          onlis[1] = lis[i];
+          break;
+        case "multioff":
+          lis[i].style.display = window.gamespec & 2 ? "none" : "inline";
+          offlis[1] = lis[i];
+          break;
+        case "achieveon":
+          lis[i].style.display = window.gamespec & 4 ? "inline" : "none";
+          onlis[2] = lis[i];
+          break;
+        case "achieveoff":
+          lis[i].style.display = window.gamespec & 4 ? "none" : "inline";
+          offlis[2] = lis[i];
+          break;
+        case "leaderon":
+          lis[i].style.display = window.gamespec & 8 ? "inline" : "none";
+          onlis[3] = lis[i];
+          break;
+        case "leaderoff":
+          lis[i].style.display = window.gamespec & 8 ? "none" : "inline";
+          offlis[3] = lis[i];
+          break;
+      }
+    for( var i = 0; i < onlis.length; i++) {
+      onlis[i].alternate = offlis[i];
+      offlis[i].alternate = onlis[i];
+      onlis[i].onclick = toggleGameFilter;
+      offlis[i].onclick = toggleGameFilter;
+      onlis[i].rel = +onlis[i].attributes["rel"].nodeValue;
+      offlis[i].rel = +offlis[i].attributes["rel"].nodeValue;
+    }
+    filters.style.display = "block";
+    filterGames();
+  }
+}
+
+/**
+ * Hide games that don't match the current filter and unhide games that do.
+ */
+function filterGames() {
+  var divs = document.getElementsByTagName("div");
+  for( var d = 0; d < divs.length; d++)
+    if(divs[d].className == "games") {
+      var tables = divs[d].getElementsByTagName("table");
+      // DO: show a message if everything was filtered out
+      for( var t = 0; t < tables.length; t++)
+        tables[t].style.display = tables[t].attributes["rel"].nodeValue == "" || +tables[t].attributes["rel"].nodeValue & window.gamespec ? "" : "none";
+    }
+}
+
+/**
+ * Toggles a game filter on or off.
+ * 
+ * @return False if the game filter was successfully toggled.
+ */
+function toggleGameFilter() {
+  this.alternate.style.display = "";
+  this.style.display = "none";
+  if(this.rel > 0)
+    window.gamespec ^= this.rel;
+  else
+    window.gamespec |= -this.rel;
+  filterGames();
+  postAsync("/games/filter.php", function(req, args) {}, null, "specs=" + window.gamespec);
+  return false;
+}
+
+/**
+ * Submit an asynchronous HTTP request using the POST method.
+ * 
+ * @param url URL to POST request. May contain querystring parameters.
+ * @param finished Function to call when the request has completed. Should
+ *            accept two arguments: the XMLHttpRequest object with the results,
+ *            and the args parameter passed to this function.
+ * @param args Any argument(s) the completion function may need. Use an array to
+ *            pass multiple values.
+ * @param params POST data for the request. May be a string formatted
+ *            var1=data1&var2=data2 or an array of strings formatted var=data.
+ * @return The XMLHttpRequest object on success, or false on failure.
+ */
+function postAsync(url, finished, args, params) {
+  var req = ajaxRequestObject();
+  if(req == null) {
+    alert("your browser supports javascript but not ajax.  please update your browser or try again with javascript off.");
+    return false;
+  }
+  req.onreadystatechange = function() {
+    if(req.readyState == 4)
+      finished(req, args);
+  };
+  req.open("POST", url, true);
+  var data = params instanceof Array ? params.join("&") : params;
+  req.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  req.send(data);
+  return req;
+}
+
+/**
+ * Get an XMLHttpRequest object from the best available of three options.
+ * 
+ * @return XMLHttpRequest object.
+ */
+function ajaxRequestObject() {
+  var req = null;
+  try {
+    // modern browsers and internet explorer 7+
+    req = new XMLHttpRequest();
+  } catch(e) {
+    try {
+      // internet explorer 6
+      req = new ActiveXObject("Msxml2.XMLHTTP");
+    } catch(e) {
+      try {
+        // older internet explorer
+        req = new ActiveXObject("Microsoft.XMLHTTP");
+      } catch(e) {} // couldn't get an http request object
+    }
+  }
+  return req;
+}

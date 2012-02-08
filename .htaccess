@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule \.svn/ - [F]
+RewriteRule cron/ - [F]
+RewriteRule etc/ - [F]

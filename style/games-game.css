@@ -1,0 +1,9 @@
+h1 {
+  padding-top: 1em;
+}
+h1 img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: .5em;
+}

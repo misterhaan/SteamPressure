@@ -1,0 +1,334 @@
+/***********************************************************[ general styles ]*/
+a {
+  text-decoration: none;
+}
+a:link,
+a:visited {
+  color: #fff;
+}
+div#content a:hover {
+  text-decoration: underline;
+}
+
+a img {
+  border: none;
+}
+img.avatar {
+  border-radius: 15%;
+  vertical-align: middle;
+}
+
+h1 {
+  margin: 0 0 .25em;;
+  font-size: 1.5em;
+  padding: .5em .75em 0;
+}
+h2 {
+  margin: 1.5em 1em .5em;
+  font-size: 1.25em;
+}
+h3 {
+  margin: 1.5em 1.25em .25em;
+  font-size: 1.125em;
+}
+
+p,
+dl,
+table {
+  margin: 1em 2em;
+  border-collapse: collapse;
+}
+@media all and (max-width: 30em) {
+  p,
+  dl,
+  table {
+    margin: 1em 1em;
+  }
+}
+
+p.error {
+  background: #000 url(/images/error.png) no-repeat 10px 6px;
+  color: #911;
+  border: 3px solid #911;
+  padding: .25em .5em .25em 30px;
+  border-radius: .5em;
+}
+p.info {
+  background: #333 url(/images/info.png) no-repeat 10px 6px;
+  padding: .25em .5em .25em 30px;
+  border-radius: .5em;
+}
+
+.collapsed {
+  display: none;
+}
+
+ul.info {
+  margin: 1em 2em;
+}
+ul.info li {
+  line-height: 16px;
+  margin: .5em 0;
+}
+ul.info li.age {
+  list-style-image: url(/images/time.png);
+}
+ul.info li.steam {
+  list-style-image: url(/images/steam.png);
+}
+ul.info li.coop {
+  list-style-image: url(http://cdn.store.steampowered.com/public/images/ico/ico_coop.gif);
+}
+ul.info li.multi {
+  list-style-image: url(http://cdn.store.steampowered.com/public/images/ico/ico_multiPlayer.gif);
+}
+ul.info li.achievements {
+  list-style-image: url(http://cdn.store.steampowered.com/public/images/ico/ico_achievements.gif);
+}
+ul.info li.leaderboards {
+  list-style-image: url(http://cdn.store.steampowered.com/public/images/ico/ico_leaderboards.gif);
+}
+ul.info li.owned {
+  list-style-image: url(/images/owned.png);
+}
+
+a#bodylogin {
+  float: right;
+  display: block;
+  margin: 0 5em 1em;
+}
+@media all and (max-width: 30em) {
+  a#bodylogin {
+    margin: 0 3em 1em;
+  }
+}
+a#bodylogin img {
+  display: block;
+}
+
+
+/*******************************************************************[ layout ]*/
+html {
+  margin: 0;
+  padding: 0;
+  font-family: dejavu sans,bitstream vera sans,corbel,verdana,arial,sans-serif;
+  background-color: #357;
+}
+body {
+  margin: 0 auto;
+  padding: 0 1.5em;
+  max-width: 60em;
+  -webkit-text-size-adjust: none;
+}
+div#content {
+  background-color: #222;
+  color: #aaa;
+  border-radius: .5em;
+  margin: 1.5em auto;
+  position: relative;
+}
+@media all and (max-width: 35em) {
+  body {
+    padding: 0;
+  }
+  div#content {
+    border-radius: 0;
+  }
+}
+br.clear {
+  clear: both;
+}
+
+
+/*******************************************************************[ header ]*/
+header {
+  display: block;
+  position: relative;
+  font-size: .8em;
+  background: #333 url(/images/headbg.png) repeat-x center bottom;
+  background-image: -webkit-gradient(linear, 0, 30%, 0, 100%, from(#333), to(#111));
+  background-image: -moz-linear-gradient(top, #333 30%, #111);
+  color: #ccc;
+  height: 36px;
+  border-bottom-left-radius: .5em;
+  border-bottom-right-radius: .5em;
+}
+@media all and (max-width: 30em) {
+  header {
+    border-radius: 0;
+  }
+}
+
+header a:link,
+header a:visited {
+  font-weight: bold;
+}
+div#useroptions {
+  float: right;
+  text-align: right;
+  padding-right: .5em;
+}
+
+div#useroptions a#headsignin {
+  display: block;
+  margin: 6px 0;
+}
+div#useroptions a#headsignin img {
+  display: block;
+}
+div#useroptions a#whodat {
+  display: block;
+  height: 36px;
+  line-height: 36px;
+  padding-right: .5em;
+  padding-right: 14px;
+  margin-right: .5em;
+}
+div#useroptions a#whodat.expand {
+  background: url(/images/arrow-down.png) no-repeat right center;
+}
+div#useroptions a#whodat.collapse {
+  background: url(/images/arrow-up.png) no-repeat right center;
+}
+a#whodat img {
+  width: 24px;
+  height: 24px;
+  margin: -2px 0.5em 2px;
+}
+div#usermenu {
+  position: absolute;
+  z-index: 100;
+  right: .5em;
+  text-align: left;
+  padding: 0 .25em .25em;
+  line-height: normal;
+  background-color: #111;
+  border-bottom-left-radius: .5em;
+  border-bottom-right-radius: .5em;
+}
+div#usermenu ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  background-color: #333;
+  border-bottom-left-radius: .4em;
+  border-bottom-right-radius: .4em;
+}
+div#usermenu li {
+  margin: 0;
+  padding: 0;
+}
+div#usermenu a {
+  display: block;
+  padding: .25em .5em;
+  border-bottom: 1px solid #111;
+}
+div#usermenu li:last-child a {
+  border-bottom: none;
+}
+
+
+/*******************************************************************[ footer ]*/
+footer {
+  display: block;
+  font-size: .8em;
+  padding: 0 .5em .5em;
+  color: #ccc;
+}
+footer a:link,
+footer a:visited {
+  font-weight: bold;
+}
+
+
+/**************************************************************[ friend list ]*/
+
+ul.friends {
+  list-style-type: none;
+  display: block;
+  float: left;
+  padding: 0;
+  margin: .5em 2em 1.5em;
+}
+ul.friends li {
+  display: block;
+  background-color: #000;
+  padding: 7px 1em 7px 7px;
+  margin: 4px;
+  border-radius: .5em;
+}
+ul.friends li a {
+  display: block;
+}
+ul.friends li img {
+  margin-right: .5em;
+}
+
+li.private span {
+  display: block;
+  opacity: .5;
+  padding-right: 30px;
+  background: url(/images/private.png) no-repeat right center;
+}
+
+
+/**************************************************************[ game tables ]*/
+
+ul#gamefilters {
+  display: none;
+  list-style-type: none;
+  padding: 0;
+  float: right;
+  margin: 1.25em .75em;
+}
+ul#gamefilters li {
+  display: inline;
+  padding: 7px 3px 3px;
+  margin: 0 .125em;
+  cursor: pointer;
+  border-radius: .4em;
+}
+ul#gamefilters li.active {
+  border: 2px solid #7a3;
+  background-color: #000;
+}
+ul#gamefilters li.inactive {
+  border: 2px solid #000;
+  opacity: .4;
+}
+
+table.game {
+  border-collapse: separate;
+  border-spacing: 1px;
+  margin: .5em auto;
+  width: 198px;  /* for ie */
+}
+table.game th {
+  background-color: #000;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 7px;
+}
+table.game td {
+  background-color: #000;
+  width: 45px;  /* for webkit */
+  padding: 7px 0;
+  text-align: center;
+}
+table.game td:first-child {
+  border-bottom-left-radius: 9px;
+}
+table.game td:last-child {
+  border-bottom-right-radius: 9px;
+}
+table.pressured td {
+  width: 32px;
+}
+table.game td.pressure {
+  padding: 0 7px;
+}
+table.game img {
+  display: block;
+  margin: auto auto;
+  border-radius: .25em;
+}

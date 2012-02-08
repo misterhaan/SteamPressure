@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteOptions inherit
+RewriteRule ^([0-9]+&.+)$ game.php?id=$1
+RewriteRule ^([0-9]+)/?$ game.php?id=$1

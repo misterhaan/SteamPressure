@@ -1,0 +1,21 @@
+div.gamelists {
+  max-width: 480px;
+  margin: 0 auto;
+}
+div.games {
+  float: left;
+  width: 50%;
+  margin-bottom: 1.5em;
+}
+
+@media all and (max-width: 440px) {
+  div.games {
+    width: auto;
+    float: none;
+  }
+}
+
+div.games h2 {
+  text-align: center;
+  margin: 0 0 .5em;
+}
