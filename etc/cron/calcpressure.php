@@ -9,18 +9,25 @@
   echo 'Found ' . $games->NumRecords() . " games to calculate pressures for.\n\n";
   $thisuser = false;
   $friends = 0;
+  $allfriendsready = false;
   while($game = $games->NextRecord()) {
     if($game->user != $thisuser) {
       $thisuser = $game->user;
       echo "User #" . $game->user . ":\n";
-      $friends = $db->Get('select friend from friends left join users on users.id=friends.friend where user=\'' . addslashes($thisuser) . '\' and privacy=\'public\'');
+      $friends = $db->Get('select count(1) as total, sum(weight) as weight, count(gameschk) as ready from friends left join users on users.id=friends.friend where user=\'' . addslashes($thisuser) . '\' and privacy=\'public\'');
       if($friends->IsError())
         die('Unable to count friends:  ' . $friends->GetMessage() . "\n");
-      $friends = $friends->NumRecords();
+      $friends = $friends->NextRecord();
+      $allfriendsready = $friends->total == $friends->ready;
+      $friends = $friends->weight;
     }
     echo "\tGame #" . $game->game . ' . . . ';
     if(!$friends) {
       echo "skipped due to no friends.\n";
+      continue;
+    }
+    if(!$allfriendsready) {
+      echo "skipped due to friends' games not all loaded.\n";
       continue;
     }
     $pressure = $db->Get('select u.user from usergames as u inner join friends as f on f.friend=u.user and f.user=\'' . addslashes($thisuser) . '\' where owned=\'yes\' and u.game=\'' . addslashes($game->game) . '\'');
