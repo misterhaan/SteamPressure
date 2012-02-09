@@ -2,3 +2,5 @@ RewriteEngine On
 RewriteRule \.svn/ - [F]
 RewriteRule cron/ - [F]
 RewriteRule etc/ - [F]
+
+ErrorDocument 404 /404.php
