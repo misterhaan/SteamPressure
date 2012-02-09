@@ -15,6 +15,7 @@
   if($svnf->CheckInput(true)) {
     $output = array();
     setlocale(LC_CTYPE, 'en_US.UTF-8');
+    exec('/usr/bin/svn update ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
     exec('/usr/bin/svn merge --reintegrate http://svn.track7.org/steampressure/dev/ ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
     exec('/usr/bin/svn commit -m \'\'' . escapeshellarg($_POST['message']) . ' --username ' . escapeshellarg($_POST['username']) . ' --password ' . escapeshellarg($_POST['password']) . ' ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']));
 ?>
