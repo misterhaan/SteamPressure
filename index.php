@@ -61,6 +61,15 @@
         <li><a href="games/">Games</a></li>
       </ul>
 <?php
+    $page->Heading('Join the SteamPressure group on Steam', 'joingroup');
+?>
+      <p>
+        If you find a problem, have a suggestion, want to hear about changes to
+        SteamPressure, or just want to show that you use this service, join the
+        <a href="http://steamcommunity.com/groups/steampressure">SteamPressure group</a>
+        on Steam.
+      </p>
+<?php
   }
   $page->End();
 ?>

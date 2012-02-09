@@ -42,3 +42,7 @@ ul#browse li a {
   background-image: -webkit-gradient(linear, 0, 30%, 0, 100%, from(#7a3), to(#462));
   background-image: -moz-linear-gradient(top, #7a3 30%, #462);
 }
+
+h2#joingroup {
+  clear: both;
+}
