@@ -1,6 +1,7 @@
 addStartupFunction(enableUserMenu);
 addStartupFunction(enableClosePop);
 addStartupFunction(enableGameFilters);
+addStartupFunction(enableAjaxRecheck);
 
 /**
  * Adds a function as a window onload function, supporting multiple functions.
@@ -165,6 +166,66 @@ function toggleGameFilter() {
   filterGames();
   postAsync("/games/filter.php", function(req, args) {}, null, "specs=" + window.gamespec);
   return false;
+}
+
+/**
+ * Enables ajax for recheck links, if any.
+ */
+function enableAjaxRecheck() {
+  links = document.getElementsByTagName("a");
+  for( var l = 0; l < links.length; l++)
+    if(links[l].href.indexOf("/recheck.php") > -1)
+      links[l].onclick = reCheck;
+}
+
+/**
+ * Performs an ajax recheck.
+ * @returns False if the ajax recheck was requested
+ */
+function reCheck() {
+  getAsync(this.href + "&json", reCheckFinished, this);
+  return false;
+}
+/**
+ * Updates the display after an ajax recheck.
+ * @param req XmlHttpRequest object with results.
+ * @param link Link that triggered the ajax recheck.
+ */
+function reCheckFinished(req, link) {
+  var result = eval("(" + req.responseText + ")");
+  if(result.success) {
+    var li = link.parentElement;
+    while(li.firstChild)
+      li.removeChild(li.firstChild);
+    li.appendChild(document.createTextNode(result.text));
+  } else
+    alert(result.reason);
+}
+
+/**
+ * Submit an asynchronous HTTP request using the GET method.
+ * @param url URL to request. May contain querystring parameters, and usually
+ *            will.
+ * @param finished Function to call when the request has completed. Should
+ *            accept two arguments: the XMLHttpRequest object with the results,
+ *            and the args parameter passed to this function.
+ * @param args Any argument(s) the completion function may need. Use an array to
+ *            pass multiple values.
+ * @return The XMLHttpRequest object on success, or false on failure.
+ */
+function getAsync(url, finished, args) {
+  var req = ajaxRequestObject();
+  if(req == null) {
+    alert("your browser supports javascript but not ajax.  please update your browser or try again with javascript off.");
+    return false;
+  }
+  req.onreadystatechange = function() {
+    if(req.readyState == 4)
+      finished(req, args);
+  };
+  req.open("GET", url, true);
+  req.send(null);
+  return req;
 }
 
 /**

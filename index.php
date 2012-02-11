@@ -30,16 +30,24 @@
 
     <img class=avatar id=homeavatar src="<?=$user->GetAvatarUrl(64); ?>">
     <ul class=info>
-      <li class=age>User information last checked <?=auText::HowLongAgo($user->data->userchk); ?> ago</li>
+      <li class=age>User information last checked <?=auText::HowLongAgo($user->data->userchk); ?> ago.&nbsp; <a href="/recheck.php?type=user">Check now</a></li>
 <?php
     if($user->data->friendschk) {
 ?>
-      <li class=age>Friend list last checked <?=auText::HowLongAgo($user->data->friendschk); ?> ago</li>
+      <li class=age>Friend list last checked <?=auText::HowLongAgo($user->data->friendschk); ?> ago.&nbsp; <a href="/recheck.php?type=friends">Check now</a></li>
+<?php
+    } else {
+?>
+      <li class=age>Friend list has not yet been checked</li>
 <?php
     }
     if($user->data->gameschk) {
 ?>
-      <li class=age>Game list last checked <?=auText::HowLongAgo($user->data->gameschk); ?> ago</li>
+      <li class=age>Game list last checked <?=auText::HowLongAgo($user->data->gameschk); ?> ago.&nbsp; <a href="/recheck.php?type=games">Check now</a></li>
+<?php
+    } else {
+?>
+      <li class=age>Game list currently being checked</li>
 <?php
     }
 ?>
