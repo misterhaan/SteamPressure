@@ -19,7 +19,7 @@
     exec('/usr/bin/svn merge --reintegrate http://svn.track7.org/steampressure/dev/ ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
     exec('/usr/bin/svn commit -m \'\'' . escapeshellarg($_POST['message']) . ' --username ' . escapeshellarg($_POST['username']) . ' --password ' . escapeshellarg($_POST['password']) . ' ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']));
 ?>
-      <pre><?=htmlspecialchars($output); ?></pre>
+      <pre><?=htmlspecialchars(implode("\n", $output)); ?></pre>
 <?php
   }
   $svnf->WriteHTML(true);
