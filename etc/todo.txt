@@ -1,0 +1,6 @@
+add search box to game lists
+allow assigning weights to friends
+show friends' friends with pressures
+add faq
+show friends who have game on wishlist?  (steam already does this, and wishlists aren't currently tracked)
+greasemonkey script to integrate with steam

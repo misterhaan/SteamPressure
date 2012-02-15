@@ -13,7 +13,8 @@ create table users (
   gamefilter tinyint unsigned not null default 15 comment 'only show games whose specs match this filter',
   userchk int comment 'timestamp when user information was last checked',
   gameschk int comment 'timestamp when games list was last checked',
-  friendschk int comment 'timestamp when friend list was last checked'
+  friendschk int comment 'timestamp when friend list was last checked',
+  lastpage int comment 'timestamp when a SteamPressure page was last requested'
 );
 
 create table friends (

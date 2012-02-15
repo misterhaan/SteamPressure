@@ -1,9 +1,10 @@
 <?php
   define('MAX_USERS', 3);
+  define('RECENT', 7776000);
   $start = microtime(true);
   $bkg = true;
   require_once dirname(dirname(dirname(dirname(__FILE__)))) . '/lib/steampressure.php';
-  $users = $db->Get('select id from users left join friends on users.id=friends.user where privacy=\'public\' and gameschk is null group by id order by friends.friend desc');
+  $users = $db->Get('select u.id from users as u left join friends as uf on u.id=uf.friend left join users as f on uf.user=f.id where u.privacy=\'public\' and (u.lastpage>\'' . (time() - RECENT) . '\' or f.lastpage>\'' . (time() - RECENT) . '\') and u.gameschk is null group by u.id order by u.lastpage desc limit ' . MAX_USERS);
   if($users->IsError())
     die('Unable to get users to get games for:  ' . $users->GetMessage() . "\n");
   echo 'Found ' . $users->NumRecords() . " users to get games for.\n\n";

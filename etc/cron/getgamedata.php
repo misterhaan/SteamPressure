@@ -28,7 +28,10 @@
     curl_setopt($c, CURLOPT_TIMEOUT, 30);
     curl_setopt($c, CURLOPT_HEADER, false);
     $response = curl_exec($c);
+    $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
     curl_close($c);
+    if($code != 200)
+      die('Unexpected response code ' . $code . " when setting age cookie -- aborting.\n");
   }
   while($newgame = $newgames->NextRecord()) {
     echo html_entity_decode($newgame->name) . ' . . . ';
@@ -41,7 +44,12 @@
     curl_setopt($c, CURLOPT_TIMEOUT, 30);
     curl_setopt($c, CURLOPT_HEADER, false);
     $response = curl_exec($c);
+    $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
     curl_close($c);
+    if($code != 200) {
+      echo 'skipping due to unexpected response code ' . $code . "\n";
+      continue;
+    }
     $spec = 0;
     for($pos = strpos($response, HTML_SPECS); $pos !== false; $pos = strpos($response, HTML_SPECS, $pos))
       if(false !== $pos = strpos($response, HTML_IMG_START, $pos)) {

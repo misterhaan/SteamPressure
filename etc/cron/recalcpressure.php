@@ -1,9 +1,10 @@
 <?php
   define('MAX_GAMES', 128);
+  define('RECENT', 7776000);
   $start = microtime(true);
   $bkg = true;
   require_once dirname(dirname(dirname(dirname(__FILE__)))) . '/lib/steampressure.php';
-  $games = $db->Get('select usergames.user, game from usergames left join friends on friends.user=usergames.user where friend is not null and calc<' . (time() - spUser::RECHK_GAMES) . ' order by owned, user limit ' . MAX_GAMES);
+  $games = $db->Get('select user, game from usergames left join users on users.id=usergames.user where lastpage>\'' . (time() - RECENT) . '\' and calc<' . (time() - spUser::RECHK_GAMES) . ' order by owned, user limit ' . MAX_GAMES);
   if($games->IsError())
     die('Unable to get games to recalculate pressures for:  ' . $games->GetMessage() . "\n");
   echo 'Found ' . $games->NumRecords() . " games to recalculate pressures for.\n\n";
