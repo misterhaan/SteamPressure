@@ -10,44 +10,37 @@ function svnUpdate() {
   var h2 = document.createElement("h2");
   h2.appendChild(document.createTextNode("SVN Update"));
   this.parentNode.insertBefore(h2, this);
-  var pre = document.createElement("pre");
-  pre.appendChild(document.createTextNode("working..."));
-  this.parentNode.insertBefore(pre, this);
-  getAsync(location.href + "?step=update", svnUpdateFinished, pre);
+  getAsync(location.href + "?step=update", svnUpdateFinished, this);
   return false;
 }
 
-function svnUpdateFinished(req, pre) {
+function svnUpdateFinished(req, form) {
   var result = eval("(" + req.responseText + ")");
-  pre.firstChild.nodeValue += "done with " + result.status + "\n\n"
-      + result.output.join("\n");
-  svnMerge(pre);
+  var pre = document.createElement("pre");
+  pre.appendChild(document.createTextNode(result.output.join("\n")));
+  form.parentNode.insertBefore(pre, form);
+  svnMerge(form);
 }
 
-function svnMerge(pre) {
+function svnMerge(form) {
   var h2 = document.createElement("h2");
   h2.appendChild(document.createTextNode("SVN Merge"));
-  pre.parentNode.insertBefore(h2, pre.nextSibling);
-  var merge = document.createElement("pre");
-  merge.appendChild(document.createTextNode("working..."));
-  h2.parentNode.insertBefore(merge, h2.nextSibling);
-  getAsync(location.href + "?step=merge", svnMergeFinished, merge);
+  form.parentNode.insertBefore(h2, form);
+  getAsync(location.href + "?step=merge", svnMergeFinished, form);
 }
 
-function svnMergeFinished(req, pre) {
+function svnMergeFinished(req, form) {
   var result = eval("(" + req.responseText + ")");
-  pre.firstChild.nodeValue += "done with " + result.status + "\n\n"
-      + result.output.join("\n");
-  svnCommit(pre);
+  var merge = document.createElement("pre");
+  merge.appendChild(document.createTextNode(result.output.join("\n")));
+  form.parentNode.insertBefore(merge, form);
+  svnCommit(form);
 }
 
-function svnCommit(pre) {
+function svnCommit(form) {
   var h2 = document.createElement("h2");
   h2.appendChild(document.createTextNode("SVN Commit"));
-  pre.parentNode.insertBefore(h2, pre.nextSibling);
-  var commit = document.createElement("pre");
-  commit.appendChild(document.createTextNode("working..."));
-  h2.parentNode.insertBefore(commit, h2.nextSibling);
+  form.parentNode.insertBefore(h2, form);
   var params = new Array();
   var p = 0;
   var fld = document.getElementById("fldusername");
@@ -59,11 +52,12 @@ function svnCommit(pre) {
   fld = document.getElementById("fldmessage");
   if(fld)
     params[p++] = fld.name + "=" + encodeURIComponent(fld.value);
-  postAsync(location.href + "?step=commit", svnCommitFinished, commit, params);
+  postAsync(location.href + "?step=commit", svnCommitFinished, form, params);
 }
 
-function svnCommitFinished(req, pre) {
+function svnCommitFinished(req, form) {
   var result = eval("(" + req.responseText + ")");
-  pre.firstChild.nodeValue += "done with " + result.status + "\n\n"
-      + result.output.join("\n");
+  var commit = document.createElement("pre");
+  commit.appendChild(document.createTextNode(result.output.join("\n")));
+  form.parentNode.insertBefore(commit, form);
 }

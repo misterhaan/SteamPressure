@@ -10,21 +10,19 @@
     header('Content-Type: application/json; charset=utf-8');
     switch($_GET['step']) {
       case 'update':
-        $cmd = '/usr/bin/svn update --non-interactive ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']);
-        $status = exec($cmd, $output);
+        exec('/usr/bin/svn update --non-interactive ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
         break;
       case 'merge':
-        $status = exec('/usr/bin/svn merge --non-interactive http://svn.track7.org/steampressure/dev/ ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
+        exec('/usr/bin/svn merge --non-interactive http://svn.track7.org/steampressure/dev/ ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']), $output);
         break;
       case 'commit':
-        $status = exec('/usr/bin/svn commit --non-interactive -m \'\'' . escapeshellarg($_POST['message']) . ' --username ' . escapeshellarg($_POST['username']) . ' --password ' . escapeshellarg($_POST['password']) . ' ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']));
+        exec('/usr/bin/svn commit --non-interactive -m \'\'' . escapeshellarg($_POST['message']) . ' --username ' . escapeshellarg($_POST['username']) . ' --password ' . escapeshellarg($_POST['password']) . ' ' . escapeshellarg($_SERVER['DOCUMENT_ROOT']));
         break;
       default:
-        $status = 'Error';
-        $output = 'Unknown step ' . $_GET['step'];
+        $output = 'Unknown step';
         break;
     }
-    die(json_encode(array('step' => $_GET['step'], 'status' => $status, 'output' => $output)));
+    die(json_encode(array('step' => $_GET['step'], 'output' => $output)));
   }
 
   $page->Start('Update', 'Update SteamPressure to Latest SVN Dev Branch');
