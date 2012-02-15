@@ -48,7 +48,18 @@ function svnCommit(pre) {
   var commit = document.createElement("pre");
   commit.appendChild(document.createTextNode("working..."));
   h2.parentNode.insertBefore(commit, h2.nextSibling);
-  postAsync(location.href + "?step=commit", svnCommitFinished, commit);
+  var params = new Array();
+  var p = 0;
+  var fld = document.getElementById("fldusername");
+  if(fld)
+    params[p++] = fld.name + "=" + encodeURIComponent(fld.value);
+  fld = document.getElementById("fldpassword");
+  if(fld)
+    params[p++] = fld.name + "=" + encodeURIComponent(fld.value);
+  fld = document.getElementById("fldmessage");
+  if(fld)
+    params[p++] = fld.name + "=" + encodeURIComponent(fld.value);
+  postAsync(location.href + "?step=commit", svnCommitFinished, commit, params);
 }
 
 function svnCommitFinished(req, pre) {
