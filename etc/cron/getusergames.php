@@ -10,28 +10,30 @@
   echo 'Found ' . $users->NumRecords() . " users to get games for.\n\n";
   while($user = $users->NextRecord()) {
     echo 'User #' . $user->id . ' . . . ';
-    spUser::UpdateGames($db, $user->id, null);
-    $games = $db->Get('select game from usergames where user=\'' . addslashes($user->id) . '\' and owned=\'yes\'');
-    if($games->IsError()) {
-      echo 'Error reading games:  ' . $games->GetMessage() . "\n";
-      continue;
-    }
-    echo $games->NumRecords() . ' games . . . ';
-    $reverseFriends = $db->Get('select user from friends where friend=\'' . addslashes($user->id) . '\'');
-    if($reverseFriends->IsError()) {
-      echo 'Error reading reverse friends:  ' . $games->GetMessage() . "\n";
-      continue;
-    }
-    echo $reverseFriends->NumRecords() . " reverse friends.\n";
-    $ins = array();
-    while($rfriend = $reverseFriends->NextRecord()) {
-      $q = addslashes($rfriend->user) . '\', \'';
-      while($game = $games->NextRecord()) {
-        $ins[] = $q . addslashes($game->game) . '\', \'no';
+    if(spUser::UpdateGames($db, $user->id, null)) {
+      $games = $db->Get('select game from usergames where user=\'' . addslashes($user->id) . '\' and owned=\'yes\'');
+      if($games->IsError()) {
+        echo 'Error reading games:  ' . $games->GetMessage() . "\n";
+        continue;
       }
-    }
-    $db->Put('insert ignore into usergames (user, game, owned) values (\'' . implode('\'), (\'', $ins) . '\')');
-    $db->Change('update users set gameschk=\'' . time() . '\' where id=\'' . addslashes($user->id) . '\'');
+      echo $games->NumRecords() . ' games . . . ';
+      $reverseFriends = $db->Get('select user from friends where friend=\'' . addslashes($user->id) . '\'');
+      if($reverseFriends->IsError()) {
+        echo 'Error reading reverse friends:  ' . $games->GetMessage() . "\n";
+        continue;
+      }
+      echo $reverseFriends->NumRecords() . " reverse friends.\n";
+      $ins = array();
+      while($rfriend = $reverseFriends->NextRecord()) {
+        $q = addslashes($rfriend->user) . '\', \'';
+        while($game = $games->NextRecord()) {
+          $ins[] = $q . addslashes($game->game) . '\', \'no';
+        }
+      }
+      $db->Put('insert ignore into usergames (user, game, owned) values (\'' . implode('\'), (\'', $ins) . '\')');
+      $db->Change('update users set gameschk=\'' . time() . '\' where id=\'' . addslashes($user->id) . '\'');
+    } else
+      echo "could not retrieve game list.\n";
   }
   echo "\nFinished in " . (microtime(true) - $start) . " seconds.\n"
 ?>
