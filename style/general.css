@@ -124,7 +124,7 @@ div#content {
   background-color: #222;
   color: #aaa;
   border-radius: .5em;
-  margin: 1.5em auto;
+  margin: 1.5em auto .5em;
   position: relative;
 }
 @media all and (max-width: 35em) {
@@ -238,6 +238,19 @@ footer {
 footer a:link,
 footer a:visited {
   font-weight: bold;
+}
+footer div#links {
+  float: right;
+}
+footer div#links a {
+  margin: 0 .5em;
+}
+@media all and (max-width: 35em) {
+  footer div#links {
+    float: none;
+    text-align: center;
+    margin-bottom: .5em;
+  }
 }
 
 

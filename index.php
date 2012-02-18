@@ -78,6 +78,16 @@
         on Steam.
       </p>
 <?php
+    $page->Heading('Install the SteamPressure for Steam user script', 'userscript');
+?>
+      <p>
+        If your browser supports user scripts, you can add SteamPressure links
+        to pages on Steam.&nbsp; This makes it easier to get to a friend or game
+        on SteamPressure if you’re already at the corresponding page on Steam.&nbsp;
+        Visit <a href="http://userscripts.org/scripts/show/126072">userscripts.org</a>
+        and get some pressure hooked up to your Steam!
+      </p>
+<?php
   }
   $page->End();
 ?>
