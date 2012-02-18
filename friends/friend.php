@@ -10,6 +10,11 @@
     header('Location: http://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']));
     die;
   }
+  // redirect to games page if looking up self
+  if($u->id == $user->ID) {
+    header('Location: http://' . $_SERVER['HTTP_HOST'] . '/games/');
+    die;
+  }
   $page->Start($u->name, '<img class=avatar src="' . $u->avatar . '"> ' . $u->name, true);
 ?>
       <ul class=info>
