@@ -3,3 +3,5 @@ allow assigning weights to friends
 show friends' friends with pressures
 add faq
 show friends who have game on wishlist?  (steam already does this, and wishlists aren't currently tracked)
+add check now links to game list, friends list, and friend pages
+show pressure on game page

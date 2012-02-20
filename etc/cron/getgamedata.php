@@ -30,7 +30,7 @@
     $response = curl_exec($c);
     $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
     curl_close($c);
-    if($code != 200)
+    if($code != 200 && $code != 302)
       die('Unexpected response code ' . $code . " when setting age cookie -- aborting.\n");
   }
   while($newgame = $newgames->NextRecord()) {
