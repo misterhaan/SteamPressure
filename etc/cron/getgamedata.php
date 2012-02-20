@@ -34,7 +34,7 @@
       die('Unexpected response code ' . $code . " when setting age cookie -- aborting.\n");
   }
   while($newgame = $newgames->NextRecord()) {
-    echo html_entity_decode($newgame->name) . ' . . . ';
+    echo $newgame->id . ' - ' . html_entity_decode($newgame->name) . ' . . . ';
     $c = curl_init();
     curl_setopt($c, CURLOPT_COOKIEFILE, dirname(__FILE__) . '/agecookie.txt');
     curl_setopt($c, CURLOPT_URL, STORE_URL . $newgame->id);
@@ -43,12 +43,35 @@
     curl_setopt($c, CURLOPT_CONNECTTIMEOUT, 30);
     curl_setopt($c, CURLOPT_TIMEOUT, 30);
     curl_setopt($c, CURLOPT_HEADER, false);
+    curl_setopt($c, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($c, CURLOPT_MAXREDIRS, 5);
     $response = curl_exec($c);
     $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
+    $lasturl = curl_getinfo($c, CURLINFO_EFFECTIVE_URL);
     curl_close($c);
     if($code != 200) {
       echo 'skipping due to unexpected response code ' . $code . "\n";
       continue;
+    }
+    if($lasturl != STORE_URL . $newgame->id) {
+      $redirid = trim(substr($lasturl, strlen(STORE_URL)), '/');
+      if($redirid) {
+        echo 'redirected to game id ' . $redirid . ' . . . ';
+        $chk = $db->Get('select id from games where id=\'' . addslashes($redirid) . '\'');
+        if($chk->IsError()) {
+          echo "Error checking for redirect game:\n" . $chk->GetMessage() . "\n";
+          continue; 
+        }
+        if($chk->NumRecords()) {
+          echo "handled by base game.\n";
+          $db->Change('update games set specs=\'0\' where id=\'' . $newgame->id . '\'');
+          continue;
+        }
+      } else {
+        echo "redirected nowhere.\n";
+        $db->Change('update games set specs=\'0\' where id=\'' . $newgame->id . '\'');
+        continue;
+      }
     }
     $spec = 0;
     for($pos = strpos($response, HTML_SPECS); $pos !== false; $pos = strpos($response, HTML_SPECS, $pos))

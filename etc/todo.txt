@@ -1,3 +1,4 @@
+handle 302 when looking up game data
 add search box to game lists
 allow assigning weights to friends
 show friends' friends with pressures
