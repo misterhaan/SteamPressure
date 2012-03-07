@@ -6,7 +6,8 @@ addStartupFunction(enableAjaxRecheck);
 /**
  * Adds a function as a window onload function, supporting multiple functions.
  * 
- * @param func Function to run once the page finishes loading
+ * @param func
+ *            Function to run once the page finishes loading
  */
 function addStartupFunction(func) {
   if(window.addEventListener) // W3C
@@ -61,7 +62,8 @@ function enableClosePop() {
 /**
  * Close any open popup, unless we just opened it.
  * 
- * @param e W3C event object, or nothing to use IE event object from
+ * @param e
+ *            W3C event object, or nothing to use IE event object from
  *            window.event
  */
 function closePop(e) {
@@ -83,6 +85,16 @@ function closePop(e) {
  * Enables changing the game filters on pages that have game filters.
  */
 function enableGameFilters() {
+  var search = document.getElementById("gamesearch");
+  if(search) {
+    var input = search.getElementsByTagName("input");
+    if(input && input.length) {
+      window.gamefilter = "";
+      input[0].onkeyup = searchGames;
+      document.onkeydown = startOrClearGameSearch;
+    }
+    search.style.display = "block";
+  }
   var filters = document.getElementById("gamefilters");
   if(filters) {
     var onlis = new Array();
@@ -141,13 +153,40 @@ function enableGameFilters() {
  * Hide games that don't match the current filter and unhide games that do.
  */
 function filterGames() {
+  if(window.filterTimeout)
+    clearTimeout(window.filterTimeout);
   var divs = document.getElementsByTagName("div");
   for( var d = 0; d < divs.length; d++)
     if(divs[d].className == "games") {
+      var shown = 0;
       var tables = divs[d].getElementsByTagName("table");
-      // DO: show a message if everything was filtered out
       for( var t = 0; t < tables.length; t++)
-        tables[t].style.display = tables[t].attributes["rel"].nodeValue == "" || +tables[t].attributes["rel"].nodeValue & window.gamespec ? "" : "none";
+        if(tables[t].attributes["rel"].nodeValue == "" || +tables[t].attributes["rel"].nodeValue & window.gamespec) {
+          var th = tables[t].getElementsByTagName("th");
+          if(th && th.length && th[0].title.toLowerCase().indexOf(window.gamefilter) == -1)
+            tables[t].style.display = "none";
+          else {
+            tables[t].style.display = "";
+            shown++;
+          }
+        } else
+          tables[t].style.display = "none";
+      var noresults = divs[d].getElementsByTagName("p");
+      if(noresults && noresults.length)
+        noresults = noresults[0];
+      else
+        noresults = false;
+      if(shown < 1) {
+        if(noresults)
+          noresults.style.display = "";
+        else {
+          noresults = document.createElement("p");
+          noresults.className = "info";
+          noresults.appendChild(document.createTextNode("No games match the criteria."));
+          divs[d].appendChild(noresults);
+        }
+      } else if(noresults)
+        noresults.style.display = "none";
     }
 }
 
@@ -168,6 +207,38 @@ function toggleGameFilter() {
   return false;
 }
 
+function searchGames() {
+  window.gamefilter = this.value.toLowerCase();
+  if(window.filterTimeout)
+    clearTimeout(window.filterTimeout);
+  window.filterTimeout = setTimeout(filterGames, 100);
+}
+
+function startOrClearGameSearch(e) {
+  var keycode = (e || window.event).keyCode;
+  if(keycode == 111 || keycode == 191) { // forward slash (numpad or keyboard)
+    var srch = document.getElementById("gamesearch");
+    if(srch) {
+      var fld = srch.getElementsByTagName("input");
+      if(fld && fld.length && document.activeElement != fld[0]) {
+        fld[0].focus();
+        return false;
+      }
+    }
+  } else if(keycode == 27) { // escape
+    var srch = document.getElementById("gamesearch");
+    if(srch) {
+      var fld = srch.getElementsByTagName("input");
+      if(fld && fld.length) {
+        window.gamefilter = "";
+        fld[0].blur();
+        fld[0].value = "";
+        filterGames();
+      }
+    }
+  }
+}
+
 /**
  * Enables ajax for recheck links, if any.
  */
@@ -180,6 +251,7 @@ function enableAjaxRecheck() {
 
 /**
  * Performs an ajax recheck.
+ * 
  * @returns False if the ajax recheck was requested
  */
 function reCheck() {
@@ -188,8 +260,11 @@ function reCheck() {
 }
 /**
  * Updates the display after an ajax recheck.
- * @param req XmlHttpRequest object with results.
- * @param link Link that triggered the ajax recheck.
+ * 
+ * @param req
+ *            XmlHttpRequest object with results.
+ * @param link
+ *            Link that triggered the ajax recheck.
  */
 function reCheckFinished(req, link) {
   var result = eval("(" + req.responseText + ")");
@@ -204,12 +279,16 @@ function reCheckFinished(req, link) {
 
 /**
  * Submit an asynchronous HTTP request using the GET method.
- * @param url URL to request. May contain querystring parameters, and usually
+ * 
+ * @param url
+ *            URL to request. May contain querystring parameters, and usually
  *            will.
- * @param finished Function to call when the request has completed. Should
- *            accept two arguments: the XMLHttpRequest object with the results,
- *            and the args parameter passed to this function.
- * @param args Any argument(s) the completion function may need. Use an array to
+ * @param finished
+ *            Function to call when the request has completed. Should accept two
+ *            arguments: the XMLHttpRequest object with the results, and the
+ *            args parameter passed to this function.
+ * @param args
+ *            Any argument(s) the completion function may need. Use an array to
  *            pass multiple values.
  * @return The XMLHttpRequest object on success, or false on failure.
  */
@@ -231,13 +310,17 @@ function getAsync(url, finished, args) {
 /**
  * Submit an asynchronous HTTP request using the POST method.
  * 
- * @param url URL to POST request. May contain querystring parameters.
- * @param finished Function to call when the request has completed. Should
- *            accept two arguments: the XMLHttpRequest object with the results,
- *            and the args parameter passed to this function.
- * @param args Any argument(s) the completion function may need. Use an array to
+ * @param url
+ *            URL to POST request. May contain querystring parameters.
+ * @param finished
+ *            Function to call when the request has completed. Should accept two
+ *            arguments: the XMLHttpRequest object with the results, and the
+ *            args parameter passed to this function.
+ * @param args
+ *            Any argument(s) the completion function may need. Use an array to
  *            pass multiple values.
- * @param params POST data for the request. May be a string formatted
+ * @param params
+ *            POST data for the request. May be a string formatted
  *            var1=data1&var2=data2 or an array of strings formatted var=data.
  * @return The XMLHttpRequest object on success, or false on failure.
  */

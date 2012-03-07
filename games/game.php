@@ -47,6 +47,7 @@
   $page->Heading('Friends with ' . $game->name);
   if($friends = $db->Get('select id, name, avatar from usergames inner join friends on friends.friend=usergames.user and friends.user=\'' . addslashes($user->ID) . '\' left join users on users.id=friends.friend where owned=\'yes\' and game=\'' . addslashes($game->id) . '\' order by weight, name', 'Error checking for friends who have this game', 'None of your friends have this game')) {
 ?>
+    <p><?=round($game->pressure, 0); ?>% of your friends:</p>
     <ul class=friends>
 <?php
     while($friend = $friends->NextRecord()) {
