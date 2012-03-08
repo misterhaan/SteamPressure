@@ -4,3 +4,6 @@ add faq
 show friends who have game on wishlist?  (steam already does this, and wishlists aren't currently tracked)
 add check now links to game list, friends list, and friend pages
 calculate statistics (how many total users have logged in, how many logged in today, how many games, etc.)
+lan party mode for selecting multiple friends and showing games everyone has
+rewrite front page to highlight what SteamPressure has that steam doesn't
+make it more clear what's still loading

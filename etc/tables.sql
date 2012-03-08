@@ -40,3 +40,9 @@ create table games (
   logo varchar(128) comment 'logo',
   specs tinyint unsigned comment '1 = co-op, 2 = multiplayer, 4 = achievements, 8 = leaderboards'
 );
+
+create table stats (
+  date varchar(10) primary key not null,
+  users int,
+  totalusers int
+);
