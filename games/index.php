@@ -30,7 +30,7 @@
         <div class=games>
 <?php
   $page->Heading('Friends’ Games');
-  if($games = $db->Get('select id, name, logo, specs, pressure from usergames left join games on games.id=usergames.game where user=\'' . addslashes($user->ID) . '\' and owned=\'no\' pressure>0 and (specs is null or specs>0) order by pressure desc, name', 'Error looking up your friends’ games', 'You have all the games your friends have or we don’t know about all of your friends’ games yet.&nbsp; Try again in a few minutes.'))
+  if($games = $db->Get('select id, name, logo, specs, pressure from usergames left join games on games.id=usergames.game where user=\'' . addslashes($user->ID) . '\' and owned=\'no\' and pressure>0 and (specs is null or specs>0) order by pressure desc, name', 'Error looking up your friends’ games', 'You have all the games your friends have or we don’t know about all of your friends’ games yet.&nbsp; Try again in a few minutes.'))
     while($game = $games->NextRecord())
       $page->ShowGame($game->id, $game->name, $game->logo, $game->specs, $game->pressure);
 ?>
