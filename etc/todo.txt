@@ -7,3 +7,5 @@ calculate statistics (how many total users have logged in, how many logged in to
 lan party mode for selecting multiple friends and showing games everyone has
 rewrite front page to highlight what SteamPressure has that steam doesn't
 make it more clear what's still loading
+handle entities in xml (username with <>)
+include other game categories (controllers, genres, etc)
