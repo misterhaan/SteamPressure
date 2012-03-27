@@ -79,7 +79,7 @@
 ?>
         <table class=player>
           <tr><td class=avatar rowspan=2><a href="/friends/<?=$player->id; ?>"><img class=avatar src="<?=$player->avatar; ?>"></a></td><td><a href="/friends/<?=$player->id; ?>"><?=$player->name; ?></a></td><td class=remove><form method=post><input type=hidden name=players value=<?=GetIdList($players); ?>><input type=hidden name=remove value=<?=$player->id; ?>><input type=submit name=submit value=Remove></form></td></tr>
-          <tr><td class=age colspan=2><?=$player->gameschk ? auText::HowLongAgo($player->gameschk) . ' ago <a href="/recheck.php?type=friend&id=' . $player->id . '">Update</a>' : 'Currently being checked'; ?></td></tr>
+          <tr><td class=age colspan=2><?=$player->gameschk ? auText::HowLongAgo($player->gameschk) . ' ago' . ($user->Valid ? ' <a href="/recheck.php?type=friend&id=' . $player->id . '">Update</a>' : '') : 'Currently being checked'; ?></td></tr>
         </table>
 <?php
   }
