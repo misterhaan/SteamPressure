@@ -6,8 +6,9 @@
     $page->Start('User Options');
 ?>
       <ul>
-        <li><a href="/friends/">Friends</a></li>
         <li><a href="/games/">Games</a></li>
+        <li><a href="/friends/">Friends</a></li>
+        <li><a href="/party/">Party</a></li>
         <li><a href="/?logout">Sign out</a></li>
       </ul>
 <?
