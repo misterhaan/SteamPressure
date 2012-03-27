@@ -98,11 +98,11 @@ ul.info li.private {
 a#bodylogin {
   float: right;
   display: block;
-  margin: 0 5em 1em;
+  margin: 0 5em 1em 1em;
 }
 @media all and (max-width: 30em) {
   a#bodylogin {
-    margin: 0 3em 1em;
+    margin: 0 3em 1em 1em;
   }
 }
 a#bodylogin img {

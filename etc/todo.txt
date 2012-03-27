@@ -9,3 +9,4 @@ calculate statistics (how many total users have logged in, how many logged in to
 rewrite front page to highlight what SteamPressure has that steam doesn't
 include other game categories (controllers, genres, etc)
 work around webkit problem with game filters
+include links to other steam sites:  steamscore.net, steamgifts.com, wastedonsteam.com

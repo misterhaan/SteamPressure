@@ -5,18 +5,26 @@
   if(!$user->Valid) {
 ?>
       <p>
-        SteamPressure is all about online gaming with your Steam friends.&nbsp;
-        It’s easier to do that when you have the same games, so SteamPressure
-        shows you which games you have in common with a friend.&nbsp; Just make
-        sure your Steam profiles are set to public so SteamPressure can find out
-        who your friends are and which games each of you have.
-      </p><p>
+        SteamPressure is all about online gaming with your friends.&nbsp; It’s
+        easier to do that when you have the same games, so SteamPressure shows
+        you which games you have in common with a friend.&nbsp; Just make sure
+        your profiles are set to public so SteamPressure can find out who your
+        friends are and which games each of you have.
+      </p>
+      <p>
         SteamPressure also makes it easy to find out which games the most of
         your friends have, so you can quickly find the right games to buy if you
         want more games in common with your friends.&nbsp; Sign in through Steam
         now to get started!
       </p>
-      <a id="bodylogin" href="<?=$user->GetLoginUrl(); ?>"><img alt="Sign in through Steam" src="http://cdn.steamcommunity.com/public/images/signinthroughsteam/sits_large_noborder.png"></a>
+      <p>
+        If you don’t want to sign in, you can still use SteamPressure to see
+        which games everyone in a group has.&nbsp; Use the Party link and start
+        enter everyone’s Steam IDs to see which games you can all play together!
+      </p>
+      <a id=bodylogin href="<?=$user->GetLoginUrl(); ?>"><img alt="Sign in through Steam" src="http://cdn.steamcommunity.com/public/images/signinthroughsteam/sits_large_noborder.png"></a>
+      <a id=partyanon href="party/">Party</a>
+
 <?php
   } else {
 ?>
