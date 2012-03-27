@@ -1,12 +1,11 @@
+add faq
+add check now links to game list, friends list
 add ajax select to player input on party page
 support temporarily excluding players in party
 allow assigning weights to friends
 show friends' friends with pressures
-add faq
 show friends who have game on wishlist?  (steam already does this, and wishlists aren't currently tracked)
-add check now links to game list, friends list
 calculate statistics (how many total users have logged in, how many logged in today, how many games, etc.)
-rewrite front page to highlight what SteamPressure has that steam doesn't
-include other game categories (controllers, genres, etc)
 work around webkit problem with game filters
 include links to other steam sites:  steamscore.net, steamgifts.com, wastedonsteam.com
+include other game categories (controllers, genres, etc)

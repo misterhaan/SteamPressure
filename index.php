@@ -19,8 +19,8 @@
       </p>
       <p>
         If you don’t want to sign in, you can still use SteamPressure to see
-        which games everyone in a group has.&nbsp; Use the Party link and start
-        enter everyone’s Steam IDs to see which games you can all play together!
+        which games everyone in a group has.&nbsp; Use the Party link and enter
+        everyone’s Steam IDs to see which games you can all play together!
       </p>
       <a id=bodylogin href="<?=$user->GetLoginUrl(); ?>"><img alt="Sign in through Steam" src="http://cdn.steamcommunity.com/public/images/signinthroughsteam/sits_large_noborder.png"></a>
       <a id=partyanon href="party/">Party</a>
