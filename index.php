@@ -21,11 +21,12 @@
   } else {
 ?>
     <p>
-      Welcome, <?=$user->Name; ?>!&nbsp; Choose a friend from your friend list
+      Welcome, <?=$user->Name; ?>!&nbsp; Visit your game list to see how many of
+      your friends have the games you have and how many of your friends have
+      games you don’t.&nbsp; Alternately, choose a friend from your friend list
       to see the games you both have alongside games just your friend or just
-      you have.&nbsp; Alternately, you can go to your game list to see how many
-      of your friends have the games you have and how many of your friends have
-      games you don’t.
+      you have.&nbsp; Create a party with multiple players to see which games
+      everyone can play together.
     </p>
 
     <img class=avatar id=homeavatar src="<?=$user->GetAvatarUrl(64); ?>">
@@ -52,22 +53,13 @@
     }
 ?>
     </ul>
-<?php
-    if(!$user->data->gameschk) {
-?>
-      <p>
-        If this is your first time here, SteamPressure will start looking up
-        your games soon.&nbsp; Maybe give it a few minutes before continuing to
-        make sure it has everything.&nbsp; Your games will be automatically
-        re-checked periodically.
-      </p>
-<?php
-    }
-?>
-      <ul id=browse>
-        <li><a href="friends/">Friends</a></li>
-        <li><a href="games/">Games</a></li>
-      </ul>
+
+    <ul id=browse>
+      <li><a href="games/">Games</a></li>
+      <li><a href="friends/">Friends</a></li>
+      <li><a href="party/">Party</a></li>
+    </ul>
+
 <?php
     $page->Heading('Join the SteamPressure group on Steam', 'joingroup');
 ?>

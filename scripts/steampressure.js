@@ -4,6 +4,17 @@ addStartupFunction(enableGameFilters);
 addStartupFunction(enableAjaxRecheck);
 
 /**
+ * Gets the ID of the logged-in user, if any.
+ * 
+ * @returns ID of the logged-in user, or null if none.
+ */
+function getUserID() {
+  var useropts = document.getElementById("useroptions");
+  if(useropts)
+    return useropts.getAttribute("data-userid");
+}
+
+/**
  * Adds a function as a window onload function, supporting multiple functions.
  * 
  * @param func
@@ -85,11 +96,17 @@ function closePop(e) {
  * Enables changing the game filters on pages that have game filters.
  */
 function enableGameFilters() {
+  var hasGames = false;
+  var divs = document.getElementsByTagName("div");
+  for( var d = 0; d < divs.length && !hasGames; d++)
+    hasGames = divs[d].className.split(" ").indexOf("games") != -1;
+  if(!hasGames)
+    return;
+  window.gamefilter = "";
   var search = document.getElementById("gamesearch");
   if(search) {
     var input = search.getElementsByTagName("input");
     if(input && input.length) {
-      window.gamefilter = "";
       input[0].onkeyup = searchGames;
       document.onkeydown = startOrClearGameSearch;
     }
@@ -99,7 +116,7 @@ function enableGameFilters() {
   if(filters) {
     var onlis = new Array();
     var offlis = new Array();
-    window.gamespec = +filters.attributes["rel"].nodeValue;
+    window.gamespec = +filters.attributes["data-filter"].nodeValue;
     var lis = filters.getElementsByTagName("li");
     for( var i = 0; i < lis.length; i++)
       switch(lis[i].id) {
@@ -141,8 +158,6 @@ function enableGameFilters() {
       offlis[i].alternate = onlis[i];
       onlis[i].onclick = toggleGameFilter;
       offlis[i].onclick = toggleGameFilter;
-      onlis[i].rel = +onlis[i].attributes["rel"].nodeValue;
-      offlis[i].rel = +offlis[i].attributes["rel"].nodeValue;
     }
     filters.style.display = "block";
     filterGames();
@@ -157,11 +172,11 @@ function filterGames() {
     clearTimeout(window.filterTimeout);
   var divs = document.getElementsByTagName("div");
   for( var d = 0; d < divs.length; d++)
-    if(divs[d].className == "games") {
+    if(divs[d].className.split(" ").indexOf("games") != -1) {
       var shown = 0;
       var tables = divs[d].getElementsByTagName("table");
       for( var t = 0; t < tables.length; t++)
-        if(tables[t].attributes["rel"].nodeValue == "" || +tables[t].attributes["rel"].nodeValue & window.gamespec) {
+        if(tables[t].getAttribute("data-specs") == "" || +tables[t].getAttribute("data-specs") & window.gamespec) {
           var th = tables[t].getElementsByTagName("th");
           if(th && th.length && th[0].title.toLowerCase().indexOf(window.gamefilter) == -1)
             tables[t].style.display = "none";
@@ -198,12 +213,13 @@ function filterGames() {
 function toggleGameFilter() {
   this.alternate.style.display = "";
   this.style.display = "none";
-  if(this.rel > 0)
-    window.gamespec ^= this.rel;
+  if(+this.getAttribute("data-filter") > 0)
+    window.gamespec ^= +this.getAttribute("data-filter");
   else
-    window.gamespec |= -this.rel;
+    window.gamespec |= -this.getAttribute("data-filter");
   filterGames();
-  postAsync("/games/filter.php", function(req, args) {}, null, "specs=" + window.gamespec);
+  if(getUserID())
+    postAsync("/games/filter.php", function(req, args) {}, null, "specs=" + window.gamespec);
   return false;
 }
 
@@ -363,4 +379,37 @@ function ajaxRequestObject() {
     }
   }
   return req;
+}
+
+if(!Array.prototype.indexOf) {
+  Array.prototype.indexOf = function(searchElement) {
+    "use strict";
+    if(this == null) {
+      throw new TypeError();
+    }
+    var t = Object(this);
+    var len = t.length >>> 0;
+    if(len === 0) {
+      return -1;
+    }
+    var n = 0;
+    if(arguments.length > 0) {
+      n = Number(arguments[1]);
+      if(n != n) { // shortcut for verifying if it's NaN
+        n = 0;
+      } else if(n != 0 && n != Infinity && n != -Infinity) {
+        n = (n > 0 || -1) * Math.floor(Math.abs(n));
+      }
+    }
+    if(n >= len) {
+      return -1;
+    }
+    var k = n >= 0 ? n : Math.max(len - Math.abs(n), 0);
+    for(; k < len; k++) {
+      if(k in t && t[k] === searchElement) {
+        return k;
+      }
+    }
+    return -1;
+  };
 }

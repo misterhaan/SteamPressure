@@ -32,8 +32,19 @@
         else
           die(json_encode(array('success' => false, 'reason' => 'Unable to reset game list check date')));
         break;
+      case 'friend':
+        if(!isset($_GET['id']))
+          die(json_encode(array('success' => false, 'reason' => 'Missing ID of player to check')));
+        if(!($data = spUser::GetData($db, $_GET['id'])))
+          die(json_encode(array('success' => false, 'reason' => 'Player not found')));
+        $re = 'update users set gameschk=null where id=\'' . addslashes($_GET['id']) . '\'';
+        if(false !== $db->Change($re))
+          die(json_encode(array('success' => true, 'text' => 'Currently being checked')));
+        else
+          die(json_encode(array('success' => false, 'reason' => 'Unable to reset game list check date')));
+        break;
     }
-    die(json_encode(array('success' => false, 'reason' => 'nothing to recheck')));
+    die(json_encode(array('success' => false, 'reason' => 'Nothing to recheck')));
   }
 
   if(!isset($_GET['type']))
@@ -52,6 +63,15 @@
     case 'games':
       $re = 'update users set gameschk=null where id=\'' . addslashes($user->ID) . '\'';
       if(false !== $db->Change($re, 'Error resetting game list check date'))
+        GoBack();
+      break;
+    case 'friend':
+      if(!isset($_GET['id']))
+        $page->Error('Missing ID of player to check');
+      else if(!($data = spUser::GetData($db, $_GET['id'])))
+        $page->Error('Player not found');
+      else
+      if(false !== $db->Change('update users set gameschk=null where id=\'' . addslashes($_GET['id']) . '\'', 'Error resetting game list check date'))
         GoBack();
       break;
   }

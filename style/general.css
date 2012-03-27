@@ -91,6 +91,9 @@ ul.info li.leaderboards {
 ul.info li.owned {
   list-style-image: url(/images/owned.png);
 }
+ul.info li.private {
+  list-style-image: url(/images/private.png);
+}
 
 a#bodylogin {
   float: right;
@@ -328,11 +331,34 @@ div#gamesearch input {
   opacity: .4;
 }
 
+div.games.flow {
+  width: 864px;
+  margin: 0 auto;
+}
+@media all and (max-width: 932px) {
+  div.games.flow {
+    width: 648px;
+  }
+}
+@media all and (max-width: 716px) {
+  div.games.flow {
+    width: 432px;
+  }
+}
+@media all and (max-width: 460px) {
+  div.games.flow {
+    width: 216px;
+  }
+}
 table.game {
   border-collapse: separate;
   border-spacing: 1px;
   margin: .5em auto;
   width: 198px;  /* for ie */
+}
+div.flow table.game {
+  margin: 8px;
+  float: left;
 }
 table.game th {
   background-color: #000;

@@ -19,14 +19,33 @@
 ?>
       <ul class=info>
         <li class=steam><a href="http://steamcommunity.com/<?=$u->custom ? 'id/' . $u->custom : 'profiles/' . $u->id; ?>"><?=$u->name; ?>’s Steam profile</a></li>
-        <li class=age>Last updated <?=auText::HowLongAgo($u->gameschk); ?> ago</li>
 <?php
+  if($u->privacy != 'public') {
+?>
+        <li class=private>No information on <?=$u->name; ?> due to non-public Steam profile</li>
+      </ul>
+<?php
+    $page->End();
+    die;
+  }
+?>
+<?php
+  if($u->gameschk) {
+?>
+        <li class=age>Last updated <?=auText::HowLongAgo($u->gameschk); ?> ago&nbsp; <a href="/recheck.php?type=player&id=<?=$u->id; ?>">Check now</a></li>
+<?php
+  } else {
+?>
+        <li class=age>Game data currently updating</li>
+<?php
+  }
   if($db->GetValue('select 1 from friends where user=\'' . addslashes($user->ID) . '\' and friend=\'' . addslashes($u->id) . '\'', '', '')) {
 ?>
         <li class=owned>You and <?=$u->name; ?> are friends on Steam</li>
 <?php
   }
 ?>
+        <li class=coop><a href="/party/?players=<?=$user->ID; ?>/<?=$u->id; ?>">Start a party with you and <?=$u->name; ?></a></li>
       </ul>
 
     <div class=gamelists>

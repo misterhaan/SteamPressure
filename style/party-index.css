@@ -1,0 +1,71 @@
+div#players {
+  margin: .5em 1.7em;
+}
+@media all and (max-width: 30em) {
+  div#players {
+    margin: .5em .7em;
+  }
+}
+table.player {
+  margin: .3em .3em;
+  float: left;
+}
+table.player td {
+  padding: .2em;
+  background-color: #000;
+}
+table.player td.avatar {
+  border-top-left-radius: .5em;
+  border-bottom-left-radius: .5em;
+  padding-left: .4em;
+}
+table.player td.remove {
+  border-top-right-radius: .5em;
+  text-align: right;
+}
+td.remove input {
+  background: none;
+  border: none;
+  color: #911;
+  padding: 0;
+}
+td.remove input:hover {
+  text-decoration: underline;
+}
+table.player td.age {
+  font-size: .75em;
+  padding: .1em .3em .3em;
+  border-bottom-right-radius: .5em;
+}
+
+form#addplayer {
+  margin: 0 2em;
+  padding-top: .5em;
+  clear: left;
+}
+@media all and (max-width: 30em) {
+  form#addplayer {
+    margin: 1em 1em;
+  }
+}
+form#addplayer input#newplayer {
+  background-color: #000;
+  color: #aaa;
+  border: none;
+  border-radius: .5em;
+  padding: .2em .5em;
+}
+form#addplayer input[type=submit] {
+  color: #fff;
+  background: #7a3 url(/images/gobg.png) repeat-x center bottom;
+  background-image: -webkit-gradient(linear, 0, 30%, 0, 100%, from(#7a3), to(#462));
+  background-image: -moz-linear-gradient(top, #7a3 30%, #462);
+  border: none;
+  border-radius: .5em;
+  cursor: pointer;
+}
+
+ul#gamefilters {
+  margin-top: 2em;
+  margin-right: 1.25em;
+}

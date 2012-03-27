@@ -9,7 +9,7 @@ ul.info {
   margin: 1em 2em 1em 4.5em;
   padding-left: 90px;
 }
-@media all and (max-width: 30 em) {
+@media all and (max-width: 30em) {
   img#homeavatar {
     margin: .1em 2em;
   }
@@ -21,7 +21,6 @@ ul.info {
 ul#browse {
   margin: 1em auto;
   padding: 0 1em;
-  max-width: 50em;
   list-style-type: none;
   clear: both;
 }
@@ -29,18 +28,27 @@ ul#browse li {
   margin: 0;
   padding: 0;
   float: left;
-  width: 50%;
+  width: 33.33%;
 }
 ul#browse li a {
-  line-height: 4em;
+  line-height: 3.5em;
   font-size: 1.5em;
   display: block;
-  margin: 1em 1em 2em;
+  margin: .75em .75em 2em;
   text-align: center;
   border-radius: .5em;
   background: #7a3 url(/images/browsebg.png) repeat-x center bottom;
   background-image: -webkit-gradient(linear, 0, 30%, 0, 100%, from(#7a3), to(#462));
   background-image: -moz-linear-gradient(top, #7a3 30%, #462);
+}
+@media all and (max-width: 30em) {
+  ul#browse {
+    padding: .5em;
+  }
+  ul#browse li a {
+    margin: .75em .5em 2em;
+    font-size: 1.2em;
+  }
 }
 
 h2#joingroup {
