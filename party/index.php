@@ -65,9 +65,10 @@
   if(isset($_GET['players']) && $_GET['players']) {
     $pids = explode('/', $_GET['players']);
     foreach($pids as $p) {
-      $player = 'select id, avatar, name, gameschk from users where id=\'' . addslashes($p) . '\'';
-      if($player = $db->GetRecord($player, 'Error looking up user #' . htmlspecialchars($p, ENT_COMPAT, _CHARSET), 'User #' . htmlspecialchars($p, ENT_COMPAT, _CHARSET) . ' not found', true))
+      if($player = spUser::GetData($db, $p))
         $players[] = $player;
+      else
+        $page->Error('Player #' . htmlspecialchars($p) . ' not found');
     }
   }
   if(!count($players))
@@ -78,7 +79,7 @@
   foreach($players as $player) {
 ?>
         <table class=player>
-          <tr><td class=avatar rowspan=2><a href="/friends/<?=$player->id; ?>"><img class=avatar src="<?=$player->avatar; ?>"></a></td><td><a href="/friends/<?=$player->id; ?>"><?=$player->name; ?></a></td><td class=remove><form method=post><input type=hidden name=players value=<?=GetIdList($players); ?>><input type=hidden name=remove value=<?=$player->id; ?>><input type=submit name=submit value=Remove></form></td></tr>
+          <tr><td class=avatar rowspan=2><a href="<?=$user->Valid ? '/friends/' : 'http://steamcommunity.com/profiles/'; ?><?=$player->id; ?>"><img class=avatar src="<?=$player->avatar; ?>"></a></td><td><a href="<?=$user->Valid ? '/friends/' : 'http://steamcommunity.com/profiles/'; ?><?=$player->id; ?>"><?=$player->name; ?></a></td><td class=remove><form method=post><input type=hidden name=players value=<?=GetIdList($players); ?>><input type=hidden name=remove value=<?=$player->id; ?>><input type=submit name=submit value=Remove></form></td></tr>
           <tr><td class=age colspan=2><?=$player->gameschk ? auText::HowLongAgo($player->gameschk) . ' ago' . ($user->Valid ? ' <a href="/recheck.php?type=friend&id=' . $player->id . '">Update</a>' : '') : 'Currently being checked'; ?></td></tr>
         </table>
 <?php
