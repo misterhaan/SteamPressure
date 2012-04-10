@@ -4,7 +4,7 @@
   $start = microtime(true);
   $bkg = true;
   require_once dirname(dirname(dirname(dirname(__FILE__)))) . '/lib/steampressure.php';
-  $users = $db->Get('select u.id from users as u left join friends as uf on u.id=uf.friend left join users as f on uf.user=f.id where u.privacy=\'public\' and (u.lastpage>\'' . (time() - RECENT) . '\' or f.lastpage>\'' . (time() - RECENT) . '\') and u.gameschk is not null and u.gameschk<' . (time() - spUser::RECHK_GAMES) . ' group by u.id order by u.lastpage limit ' . MAX_USERS);
+  $users = $db->Get('select u.id from users as u left join friends as uf on u.id=uf.friend left join users as f on uf.user=f.id where u.privacy=\'public\' and (u.lastpage>\'' . (time() - RECENT) . '\' or f.lastpage>\'' . (time() - RECENT) . '\') and u.gameschk is not null and u.gameschk<' . (time() - spUser::RECHK_GAMES) . ' group by u.id order by u.gameschk limit ' . MAX_USERS);
   if($users->IsError())
     die('Unable to get users to update games for:  ' . $users->GetMessage() . "\n");
   echo 'Found ' . $users->NumRecords() . " users to update games for.\n\n";
