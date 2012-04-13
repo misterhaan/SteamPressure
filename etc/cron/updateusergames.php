@@ -1,5 +1,5 @@
 <?php
-  define('MAX_USERS', 3);
+  define('MAX_USERS', 5);
   define('RECENT', 7776000);
   $start = microtime(true);
   $bkg = true;
