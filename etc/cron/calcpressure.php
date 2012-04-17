@@ -3,7 +3,6 @@
   $start = microtime(true);
   $bkg = true;
   require_once dirname(dirname(dirname(dirname(__FILE__)))) . '/lib/steampressure.php';
-  //$games = $db->Get('select usergames.user, game from usergames left join friends on friends.user=usergames.user where friend is not null and calc is null order by owned, user limit ' . MAX_GAMES);
   $games = $db->Get('select usergames.user, game from usergames left join users on users.id=usergames.user left join friends on friends.user=users.id where lastpage is not null and calc is null and friends.friend is not null group by usergames.user, game order by owned, usergames.user limit ' . MAX_GAMES);
   if($games->IsError())
     die('Unable to get games to calculate pressures for:  ' . $games->GetMessage() . "\n");
@@ -24,7 +23,8 @@
     }
     echo "\tGame #" . $game->game . ' . . . ';
     if(!$friends) {
-      echo "skipped due to no friends.\n";
+      echo "no friends.\n";
+      $db->Change('update usergames set pressure=\'0\', calc=\'' . time() . '\' where user=\'' . addslashes($game->user) . '\' and game=\'' . addslashes($game->game) . '\'');
       continue;
     }
     if(!$allfriendsready) {
