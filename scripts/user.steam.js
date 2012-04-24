@@ -22,7 +22,7 @@ switch(location.host) {
                       if(comment.nodeName.toLowerCase() == "a") {
                         var link = document.createElement("a");
                         link.className = comment.className;
-                        link.href = "http://steampressure.track7.org/games/" + comment.href.match(/byafriend\/([0-9]+)\//)[1];
+                        link.href = "http://steampressure.track7.org/games/" + comment.href.match(/recommended\/([0-9]+)\//)[1];
                         link.style.marginLeft = ".5em";
                         link.style.marginRight = ".25em";
                         comment.parentNode.insertBefore(link, comment.nextSibling);
@@ -128,7 +128,9 @@ switch(location.host) {
 
 /**
  * Get the numeric ID for the user if on a custom-URL page.
- * @param custom User-specific part of custom URL.
+ * 
+ * @param custom
+ *            User-specific part of custom URL.
  * @returns Numeric ID.
  */
 function userUrlToID(custom) {
@@ -147,8 +149,11 @@ function userUrlToID(custom) {
 
 /**
  * Add a link to the user's friend page in the header next to the username.
- * @param h1parent Parent tag whose first h1 has the username.
- * @param userID Numeric user ID of the user.
+ * 
+ * @param h1parent
+ *            Parent tag whose first h1 has the username.
+ * @param userID
+ *            Numeric user ID of the user.
  */
 function addFriendLinkToHeader(h1parent, userID) {
   var h1 = h1parent.getElementsByTagName("h1");
@@ -169,7 +174,9 @@ function addFriendLinkToHeader(h1parent, userID) {
 /**
  * Adds a link to the game on SteamPressure, in the style of bottom controls
  * from fullscreen Steam game lists.
- * @param game A game-specific div element with id in the form game_<GAMEID>.
+ * 
+ * @param game
+ *            A game-specific div element with id in the form game_<GAMEID>.
  */
 function addGameLinkControl(game) {
   var gameID = game.id.substring(5);
