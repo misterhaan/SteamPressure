@@ -22,7 +22,7 @@ switch(location.host) {
                       if(comment.nodeName.toLowerCase() == "a") {
                         var link = document.createElement("a");
                         link.className = comment.className;
-                        link.href = "http://steampressure.track7.org/games/" + comment.href.match(/recommended\/([0-9]+)\//)[1];
+                        link.href = "http://steampressure.track7.org/games/" + comment.href.match(/recommended\/([0-9]+)/)[1];
                         link.style.marginLeft = ".5em";
                         link.style.marginRight = ".25em";
                         comment.parentNode.insertBefore(link, comment.nextSibling);
