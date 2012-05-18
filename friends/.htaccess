@@ -1,4 +1,5 @@
 RewriteEngine On
 RewriteOptions inherit
+RewriteRule ^([0-9]+)/weight/?$ weight.php?id=$1
 RewriteRule ^([0-9]+&.+)$ friend.php?id=$1
 RewriteRule ^([0-9]+)/?$ friend.php?id=$1

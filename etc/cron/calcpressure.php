@@ -14,7 +14,7 @@
     if($game->user != $thisuser) {
       $thisuser = $game->user;
       echo "User #" . $game->user . ":\n";
-      $friends = $db->Get('select count(1) as total, sum(weight) as weight, count(gameschk) as ready from friends left join users on users.id=friends.friend where user=\'' . addslashes($thisuser) . '\' and privacy=\'public\'');
+      $friends = $db->Get('select count(1) as total, sum(weight) as weight, count(gameschk) as ready from friends left join users on users.id=friends.friend where user=\'' . addslashes($thisuser) . '\' and privacy=\'public\' and weight>0');
       if($friends->IsError())
         die('Unable to count friends:  ' . $friends->GetMessage() . "\n");
       $friends = $friends->NextRecord();
@@ -31,11 +31,13 @@
       echo "skipped due to friends' games not all loaded.\n";
       continue;
     }
-    $pressure = $db->Get('select u.user from usergames as u inner join friends as f on f.friend=u.user and f.user=\'' . addslashes($thisuser) . '\' where owned=\'yes\' and u.game=\'' . addslashes($game->game) . '\'');
+    $pressure = $db->Get('select sum(f.weight) as weight from usergames as u inner join friends as f on f.friend=u.user and f.user=\'' . addslashes($thisuser) . '\' where owned=\'yes\' and u.game=\'' . addslashes($game->game) . '\'');
     if($pressure->IsError())
       die('Unable to check for friends who own it:  ' . $pressure->GetMessage() . "\n");
-    echo $pressure->NumRecords() . ' of ' . $friends . " own it\n";
-    $db->Change('update usergames set pressure=\'' . (100 * $pressure->NumRecords() / $friends) . '\', calc=\'' . time() . '\' where user=\'' . addslashes($game->user) . '\' and game=\'' . addslashes($game->game) . '\'');
+    $pressure = $pressure->NextRecord();
+    $pressure = $pressure->weight;
+    echo $pressure . ' of ' . $friends . " own it\n";
+    $db->Change('update usergames set pressure=\'' . (100 * $pressure / $friends) . '\', calc=\'' . time() . '\' where user=\'' . addslashes($game->user) . '\' and game=\'' . addslashes($game->game) . '\'');
   }
   echo "\nFinished in " . (microtime(true) - $start) . " seconds.\n"
 ?>

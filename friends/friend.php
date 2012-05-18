@@ -32,16 +32,18 @@
 <?php
   if($u->gameschk) {
 ?>
-        <li class=age>Last updated <?=auText::HowLongAgo($u->gameschk); ?> ago&nbsp; <a href="/recheck.php?type=player&id=<?=$u->id; ?>">Check now</a></li>
+        <li class=age>Last updated <?=auText::HowLongAgo($u->gameschk); ?> ago&nbsp; <a href="/recheck.php?type=friend&id=<?=$u->id; ?>">Check now</a></li>
 <?php
   } else {
 ?>
         <li class=age>Game data currently updating</li>
 <?php
   }
-  if($db->GetValue('select 1 from friends where user=\'' . addslashes($user->ID) . '\' and friend=\'' . addslashes($u->id) . '\'', '', '')) {
+  if($friend = $db->GetRecord('select weight from friends where user=\'' . addslashes($user->ID) . '\' and friend=\'' . addslashes($u->id) . '\'', '', '')) {
+    // TODO:  get an icon for weight / importance
 ?>
         <li class=owned>You and <?=$u->name; ?> are friends on Steam</li>
+        <li class=weight><?=$friend->weight ? 'Counts as ' . $friend->weight : 'Does not count'; ?> when calculating SteamPressures&nbsp; <a href="/friends/<?=$u->id; ?>/weight">Change</a></li>
 <?php
   }
 ?>

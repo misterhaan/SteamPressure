@@ -1,11 +1,10 @@
 <?php
   require_once dirname($_SERVER['DOCUMENT_ROOT']) . '/lib/steampressure.php';
-  // DO:  make sure somebody's logged in (maybe the page object can handle that)
   $page->Start($user->Name . '’s Friends');
   if($user->data->friendschk) {
 ?>
       <ul class=info>
-        <li class=age>Your friend list was last updated <?=auText::HowLongAgo($user->data->friendschk); ?> ago</li>
+        <li class=age>Your friend list was last updated <?=auText::HowLongAgo($user->data->friendschk); ?> ago&nbsp; <a href="/recheck.php?type=friends">Check now</a></li>
       </ul>
 <?php
   } else {
