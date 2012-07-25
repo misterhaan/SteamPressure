@@ -1,8 +1,15 @@
+ul.info li.yours {
+  list-style-image: url("http://cdn.store.steampowered.com/public/images/ico/ico_singlePlayer.gif");
+}
+ul.info li.friends {
+	list-style-image: url("http://cdn.store.steampowered.com/public/images/ico/ico_multiPlayer.gif");
+}
+
 div.gamelists {
   max-width: 480px;
   margin: 0 auto;
 }
-div.games {
+div.gamelists div.games {
   float: left;
   width: 50%;
   margin-bottom: 1.5em;
@@ -15,7 +22,7 @@ div.games {
   }
 }
 
-div.games h2 {
+div.gamelists div.games h2 {
   text-align: center;
   margin: 0 0 .5em;
 }

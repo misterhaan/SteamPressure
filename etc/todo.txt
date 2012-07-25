@@ -1,10 +1,16 @@
+come up with an icon for zoomed view
+support zoomed views on friend pages
+reset pressures when a friend's weight is changed
+show friend weights in more places
+get friend weight icon
+ajax for assigning weights to friends
 add faq
-add check now links to game list, friends list
+add check now links to friends list
 add ajax select to player input on party page
 support temporarily excluding players in party
-ajax for assigning weights to friends
 show friends' friends with pressures
 show friends who have game on wishlist?  (steam already does this, and wishlists aren't currently tracked)
+show firends who don't have game
 calculate statistics (how many total users have logged in, how many logged in today, how many games, etc.)
 work around webkit problem with game filters
 include links to other steam sites:  steamscore.net, steamgifts.com, wastedonsteam.com
