@@ -38,9 +38,9 @@ switch(location.host) {
                   }
         } else {
           // link to friend page
-          var top = document.getElementById("BG_top");
-          if(top)
-            addFriendLinkToHeader(top, userID);
+          var bgtop = document.getElementById("BG_top");
+          if(bgtop)
+            addFriendLinkToHeader(bgtop, userID);
           // link games
           switch(path[2]) {
             case "games":
@@ -97,18 +97,18 @@ switch(location.host) {
       if(main) {
         for( var title = main.firstChild; title; title = title.nextSibling)
           if(title.nodeName.toLowerCase() == "div" && title.className == "page_title_area game_title_area") {
-            for( var name = title.firstChild; name; name = name.nextSibling)
-              if(name.nodeName.toLowerCase() == "div" && name.className == "game_name") {
-                for( var bb = name.firstChild; bb; bb = bb.nextSibling)
-                  if(bb.nodeName.toLowerCase() == "div" && bb.className == "blockbg") {
+            for( var head = title.firstChild; head; head = head.nextSibling)
+              if(head.nodeName.toLowerCase() == "div" && head.className == "apphub_HeaderStandardTop") {
+                for( var name = head.firstChild; name; name = name.nextSibling)
+                  if(name.nodeName.toLowerCase() == "div" && name.className == "apphub_AppName") {
                     var link = document.createElement("a");
                     link.href = "http://steampressure.track7.org/games/" + gameID;
                     link.title = "See this game on SteamPressure";
-                    link.style.marginLeft = ".25em";
+                    link.style.marginLeft = ".5em";
                     link.style.marginRight = ".25em";
                     link.style.position = "relative";
                     link.style.top = "-2px";
-                    bb.appendChild(link);
+                    name.appendChild(link);
                     var img = document.createElement("img");
                     img.src = "http://steampressure.track7.org/favicon.ico";
                     img.style.width = "16px";
@@ -156,19 +156,19 @@ function userUrlToID(custom) {
  *            Numeric user ID of the user.
  */
 function addFriendLinkToHeader(h1parent, userID) {
-  var h1 = h1parent.getElementsByTagName("h1");
-  if(h1 && h1.length) {
-    h1 = h1[0];
-    var link = document.createElement("a");
-    link.href = "http://steampressure.track7.org/friends/" + userID;
-    link.title = "See this user’s games on SteamPressure";
-    link.style.marginLeft = ".5em";
-    h1.appendChild(link);
-    var img = document.createElement("img");
-    img.src = "http://steampressure.track7.org/favicon.ico";
-    img.alt = "SP";
-    link.appendChild(img);
-  }
+  for( var h1 = h1parent.firstChild; h1; h1 = h1.nextSibling)
+    if(h1.nodeName.toLowerCase() == "h1") {
+      var link = document.createElement("a");
+      link.href = "http://steampressure.track7.org/friends/" + userID;
+      link.title = "See this user’s games on SteamPressure";
+      link.style.marginLeft = ".5em";
+      h1.appendChild(link);
+      var img = document.createElement("img");
+      img.src = "http://steampressure.track7.org/favicon.ico";
+      img.alt = "SP";
+      link.appendChild(img);
+      break;
+    }
 }
 
 /**
